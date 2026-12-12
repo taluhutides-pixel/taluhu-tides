@@ -1326,3 +1326,37 @@ if (checkoutForm) {
         }
     );
 }
+
+// ===============================
+// FULL CATALOG POPUP
+// ===============================
+
+const catalogButton = document.getElementById("catalog-button");
+const catalogModal = document.getElementById("catalog-modal");
+const catalogClose = document.getElementById("catalog-close");
+
+if (catalogButton && catalogModal) {
+
+    catalogButton.addEventListener("click", () => {
+        catalogModal.classList.add("show");
+    });
+
+    if (catalogClose) {
+        catalogClose.addEventListener("click", () => {
+            catalogModal.classList.remove("show");
+        });
+    }
+
+    // klik area gelap di luar gambar = tutup
+    catalogModal.addEventListener("click", event => {
+        if (event.target === catalogModal) {
+            catalogModal.classList.remove("show");
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            catalogModal.classList.remove("show");
+        }
+    });
+}

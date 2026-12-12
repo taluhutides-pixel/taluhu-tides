@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TALUHU TIDES</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
     <div class="popup-overlay" id="po-popup">
@@ -56,6 +56,10 @@
 <section id="shop" class="shop">
     <h2>OUR PRODUCTS</h2>
 
+    <button type="button" class="catalog-button" id="catalog-button">
+        SEE FULL CATALOG
+    </button>
+
     <div class="products">
 
         <div class="product-card">
@@ -90,8 +94,8 @@
                 <img src="sabun lerak.jpeg" alt="Sabun lerak">
             </div>
             <h3>Sabun lerak</h3>
-            <p class="price">Rp 25.000</p>
-            <button class="cart-button" data-name="Sabun lerak" data-price="25000" data-desc="Sabun eco-friendly berbahan dasar lerak dengan tambahan kulit lemon. Menggunakan bahan alami sebagai alternatif pembersih yang lebih ramah lingkungan.">ADD TO CART</button>
+            <p class="price">Rp 20.000</p>
+            <button class="cart-button" data-name="Sabun lerak" data-price="20000" data-desc="Sabun eco-friendly berbahan dasar lerak dengan tambahan kulit lemon. Menggunakan bahan alami sebagai alternatif pembersih yang lebih ramah lingkungan.">ADD TO CART</button>
         </div>
 
         <div class="product-card">
@@ -108,8 +112,8 @@
                 <img src="crochet fish.jpeg" alt="Lil’ Fishy">
             </div>
             <h3>Lil’ Fishy</h3>
-            <p class="price">Rp 18.000</p>
-            <button class="cart-button" data-name="Lil’ Fishy" data-price="18000" data-desc="Gantungan kunci berbentuk ikan yang dirajut menggunakan benang. Selain menjadi aksesori yang menggemaskan, produk ini juga dapat digunakan sebagai fidget untuk dimainkan.">ADD TO CART</button>
+            <p class="price">Rp 20.000</p>
+            <button class="cart-button" data-name="Lil’ Fishy" data-price="20000" data-desc="Gantungan kunci berbentuk ikan yang dirajut menggunakan benang. Selain menjadi aksesori yang menggemaskan, produk ini juga dapat digunakan sebagai fidget untuk dimainkan.">ADD TO CART</button>
         </div>
 
         <div class="product-card">
@@ -237,6 +241,13 @@
     </div>
 </div>
 
-    <script src="script.js?v=3"></script>
+<div id="catalog-modal" class="catalog-modal">
+    <div class="catalog-content">
+        <button type="button" class="catalog-close" id="catalog-close">&times;</button>
+        <img src="full katalog.jpeg" alt="Taluhu Tides Full Catalog">
+    </div>
+</div>
+
+    <script src="script.js?v=4"></script>
 </body>
 </html>
