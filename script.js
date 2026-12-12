@@ -219,12 +219,9 @@ productImages.forEach(image => {
                 );
 
             const description =
-                button
-                    ? (
-                        button.dataset.desc ||
-                        "desc for later"
-                    )
-                    : "desc for later";
+                (button && button.dataset.desc) ||
+                card.dataset.desc ||
+                "desc for later";
 
             const unavailable =
                 !button;
@@ -741,6 +738,16 @@ const deliveryMethodField =
         "delivery-method"
     );
 
+const teamMemberGroup =
+    document.getElementById(
+        "team-member-group"
+    );
+
+const teamMemberOptions =
+    document.querySelectorAll(
+        "#team-member-group .checkout-option[data-team-member]"
+    );
+
 deliveryOptions.forEach(option => {
 
     option.addEventListener(
@@ -767,6 +774,62 @@ deliveryOptions.forEach(option => {
                     option.dataset.delivery;
 
             }
+
+            // TITIP KE TEAM MEMBER
+            if (
+                option.dataset.delivery ===
+                "Titip ke team member"
+            ) {
+
+                if (teamMemberGroup) {
+
+                    teamMemberGroup.style.display =
+                        "block";
+
+                }
+
+            } else {
+
+                if (teamMemberGroup) {
+
+                    teamMemberGroup.style.display =
+                        "none";
+
+                }
+
+                teamMemberOptions.forEach(button => {
+
+                    button.classList.remove(
+                        "selected"
+                    );
+
+                });
+            }
+        }
+    );
+});
+
+// ===============================
+// TEAM MEMBER
+// ===============================
+
+teamMemberOptions.forEach(option => {
+
+    option.addEventListener(
+        "click",
+        () => {
+
+            teamMemberOptions.forEach(button => {
+
+                button.classList.remove(
+                    "selected"
+                );
+
+            });
+
+            option.classList.add(
+                "selected"
+            );
         }
     );
 });
@@ -1007,6 +1070,33 @@ if (checkoutForm) {
             }
 
             // ===============================
+            // TEAM MEMBER VALIDATION
+            // ===============================
+
+            const selectedTeamMember =
+                document.querySelector(
+                    "#team-member-group .checkout-option[data-team-member].selected"
+                );
+
+            if (
+                selectedDelivery.dataset.delivery ===
+                    "Titip ke team member" &&
+                !selectedTeamMember
+            ) {
+
+                alert(
+                    "Please select the team member you are entrusting your order to."
+                );
+
+                return;
+            }
+
+            const teamMember =
+                selectedTeamMember
+                    ? selectedTeamMember.dataset.teamMember
+                    : "";
+
+            // ===============================
             // PAYMENT VALIDATION
             // ===============================
 
@@ -1110,6 +1200,9 @@ if (checkoutForm) {
 
                         delivery_method:
                             deliveryMethod,
+
+                        team_member:
+                            teamMember,
 
                         order_details:
                             orderDetails,
