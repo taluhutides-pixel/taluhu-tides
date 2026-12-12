@@ -1,5 +1,35 @@
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
+// Always re-read the newest cart from storage
+// (fixes removed items coming back on phones)
+function loadCart() {
+    cart = JSON.parse(localStorage.getItem("cart")) || [];
+}
+
+// When the page is restored from the back/forward cache
+// (common on phones), reload it so the cart is up to date.
+window.addEventListener("pageshow", event => {
+    if (event.persisted) {
+        window.location.reload();
+    }
+});
+
+// Also refresh the cart whenever the tab/page becomes visible again
+// or the cart is changed from another tab.
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+        loadCart();
+        updateCart();
+    }
+});
+
+window.addEventListener("storage", event => {
+    if (event.key === "cart") {
+        loadCart();
+        updateCart();
+    }
+});
+
 // ===============================
 // CART
 // ===============================
@@ -19,6 +49,8 @@ buttons.forEach(button => {
 });
 
 function addToCart(name, price) {
+
+    loadCart();
 
     const existingItem = cart.find(
         item => item.name === name
@@ -66,16 +98,18 @@ function updateCart() {
 
             cartItem.innerHTML = `
                 <span>
-                    ${item.name} × ${item.quantity}
+                    ${item.name}
                 </span>
 
                 <span>
                     Rp ${(item.price * item.quantity).toLocaleString("id-ID")}
                 </span>
 
-                <button onclick="removeItem(${index})">
-                    REMOVE
-                </button>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty(${index}, -1)">−</button>
+                    <span class="qty-number">${item.quantity}</span>
+                    <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                </div>
             `;
 
             cartItems.appendChild(cartItem);
@@ -92,7 +126,30 @@ function updateCart() {
     }
 }
 
+function changeQty(index, change) {
+
+    loadCart();
+
+    if (!cart[index]) return;
+
+    cart[index].quantity += change;
+
+    // kalau jumlah jadi 0, item otomatis dihapus
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    updateCart();
+}
+
 function removeItem(index) {
+
+    loadCart();
 
     cart.splice(index, 1);
 
