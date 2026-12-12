@@ -1371,3 +1371,36 @@ footer img {
         width: calc((100% - 12px) / 2);
     }
 }
+
+/* ===============================
+   ORDER SUMMARY HEADER ALIGNMENT
+================================ */
+
+.order-summary-header span:nth-child(2) {
+    text-align: center;
+}
+
+.order-summary-header span:nth-child(3) {
+    text-align: right;
+}
+
+/* ===============================
+   ORDER SUMMARY SPACING (HP)
+================================ */
+
+@media (max-width: 600px) {
+
+    .order-summary-header,
+    .checkout-item {
+        grid-template-columns: 1.3fr 1fr 1.3fr;
+        column-gap: 10px;
+    }
+
+    .order-summary-header {
+        font-size: 13px;
+    }
+
+    .checkout-item {
+        font-size: 14px;
+    }
+}
